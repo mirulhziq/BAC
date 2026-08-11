@@ -1,0 +1,22 @@
+Prompt 1
+We want to build something for customer onboarding but we are not sure where to start.
+
+Prompt 2
+1. RHB OnboardNow — digital account opening app
+2. Retail customers, handles MyKad data and selfie images
+3. Account creation, eKYC verification, JPN database integration
+
+Prompt 3
+Confirm, give me only the top 3 regulations that apply, one line each with the clause.
+
+Prompt 4
+FR,NFR & OV — give me only the 1 of the most critical FR, NFR and OV respectively and much shorter description
+
+Prompt 5
+PF — give me only the 3 most critical steps, not the full flow and much shorter description
+
+Prompt 6
+US — give me only 1 user stories covering onboarding, transfer, and audit and much shorter description
+
+Prompt 7
+PRCA — give me only the top 3 sections at risk of rejection and much shorter description
