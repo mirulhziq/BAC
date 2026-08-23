@@ -71,10 +71,24 @@ If you're new to how these fit together, read the **BAC Technical Guidebook** PD
 
 ---
 
+## Checking the knowledge base
+
+The `tests/` folder holds automated checks over these files — Markdown table shapes, required
+sections per cheatsheet, cross-file references, the intent taxonomy in `IntentAnalyser.md`, the
+regulation trigger tables, and whether each file here is still byte-identical to the copy inside
+the Copilot Studio solution export. Run them before asking the BAC team to redeploy:
+
+```
+pip install -r requirements-dev.txt
+pytest
+```
+
+---
+
 ## Companion documents
 
-- 📘 [BAC_BA_Guidebook.pdf](../BAC_BA_Guidebook.pdf) — how to *use* BAC
-- 📗 [BAC_Technical_Guidebook.pdf](../BAC_Technical_Guidebook.pdf) — how BAC *works*
+- 📘 [BAC_BA_Guidebook.pdf](BAC_BA_Guidebook.pdf) — how to *use* BAC
+- 📗 [BAC_Technical_Guidebook.pdf](BAC_Technical_Guidebook.pdf) — how BAC *works*
 
 ---
 
