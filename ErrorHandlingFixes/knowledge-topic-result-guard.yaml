@@ -1,0 +1,55 @@
+# E2 — result guard for every knowledge-backed topic.
+#
+# Applies to: topic.ComplianceAnalysis, topic.QuickComplianceQA, topic.DefendTrigger.
+# All three currently call SearchAndSummarizeContent with no `variable:` and no check
+# afterwards, so an empty or ungrounded result ends the turn in silence.
+#
+# Step 1 — add a variable to the existing SearchAndSummarizeContent action so the
+#          result can be inspected. Nothing else about that action changes:
+#
+#   - kind: SearchAndSummarizeContent
+#     id: <keep existing id>
+#     variable: Topic.Answer          # <-- add this line
+#     userInput: =System.Activity.Text
+#     additionalInstructions: ...     # unchanged
+#
+# Step 2 — insert the block below immediately after that action, replacing
+#          <TopicName> with the topic's own name so the telemetry is attributable.
+
+- kind: ConditionGroup
+  id: guard-answer-grounded
+  conditions:
+    - id: answer-present
+      condition: =!IsBlank(Topic.Answer)
+      actions:
+        - kind: SendActivity
+          id: send-answer
+          activity: "{Topic.Answer}"
+
+  elseActions:
+    - kind: LogCustomTelemetryEvent
+      id: log-no-grounded-answer
+      eventName: KnowledgeSearchNoResult
+      properties: "={Topic: \"<TopicName>\", UserInput: System.Activity.Text, ConversationId: System.Conversation.Id}"
+
+    - kind: SendActivity
+      id: send-kb-unavailable
+      activity: |-
+        KB SOURCE UNAVAILABLE — I could not retrieve a grounded source for this, so I have produced no output rather than answering from general knowledge.
+
+        This is not a finding of "no obligation". Two things to do:
+        1. Escalate the question to Group Compliance for a written determination.
+        2. Report this to the BAC team — the regulation source may be missing or not indexed in my knowledge base.
+
+    - kind: BeginDialog
+      id: to-escalate
+      dialog: cr5fc_malaysiaBankingComplianceHub.topic.Escalate
+
+# DefendTrigger note: this guard matters most there. A BA challenging a compliance flag
+# who receives silence will read it as the flag being withdrawn. On the empty branch,
+# DefendTrigger must additionally state that the flag stands until Group Compliance
+# determines otherwise — append to the SendActivity text above:
+#
+#   The compliance flag stands until Group Compliance determines otherwise. I could not
+#   retrieve its regulatory basis just now, which is a retrieval failure on my side, not
+#   a withdrawal of the flag.

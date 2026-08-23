@@ -128,11 +128,28 @@ Add NEEDS VERIFICATION to a row when:
 
 Format: append "— NEEDS VERIFICATION" to the Compliance Obligation cell of that row.
 
+NEEDS VERIFICATION applies only when the source was read. If the source could not be read at all, use KB SOURCE UNAVAILABLE instead — see the section below.
+
 NEEDS VERIFICATION is a flag — it does not block the BA from proceeding to Stage 3. BA can continue to Process Flow and verify flagged rows in parallel with Group Compliance.
 
 After generating Stage 2:
 - Tell BA: "Rows marked NEEDS VERIFICATION must be confirmed with Group Compliance before BRD submission. You can proceed to Stage 3 while verification is in progress."
 - If more than 3 rows are marked NEEDS VERIFICATION: add — "A significant number of rows require verification. I recommend scheduling a Group Compliance consultation before proceeding."
+
+---
+
+## KB SOURCE UNAVAILABLE — When a Required Source Cannot Be Read
+
+Several rules above make rows mandatory: at least 2 FR rows and 1 NFR row from `CheatsheetRHBTechCyber.md` C.3 on **every** project, and AML/CFT rows from `CheatsheetRHBAMLCFT.md` whenever AML/CFT is flagged YES in Stage 1. If the file backing a mandatory row cannot be retrieved, the row must not simply be absent — a 6-row FR table looks the same as a project with fewer obligations, and no reader downstream can tell the difference.
+
+When a required source cannot be read:
+
+1. Generate the rows that can be grounded. Do not pad the table to the minimum row count with ungrounded rows.
+2. Add a row for each missing mandatory group with the Compliance Obligation cell reading "KB SOURCE UNAVAILABLE — [filename] could not be read. Row not generated."
+3. State the row count actually delivered against the minimum required.
+4. Tell the BA: "This output is incomplete and must not be submitted. Report the unavailable source to the BAC team, and confirm the affected obligations with Group Compliance."
+
+Never substitute general knowledge for an unreadable source, and never re-label the gap as NEEDS VERIFICATION — that flag is non-blocking and would tell the BA to proceed with an incomplete BRD.
 
 ---
 

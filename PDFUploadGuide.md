@@ -48,23 +48,26 @@ Use exact names so the agent can identify which document to search:
 | `FSA_2013_Act758.pdf` |
 
 **Step 4 — Upload cheat sheets alongside PDFs**
-Upload all KB markdown files (KB_00 to KB_09, KB_Cheatsheet_01 to 07) as well. Copilot Studio indexes markdown files alongside PDFs.
+Upload all 18 KB markdown files — the 5 agent logic files, 3 output format files, 7 BNM cheatsheets, and 3 RHB internal cheatsheets listed in `README.md`. Copilot Studio indexes markdown files alongside PDFs. Upload them under their exact repository filenames: the KB files reference each other by name, and a reference that does not resolve returns nothing from retrieval rather than raising an error.
 
-**Step 5 — Wait for indexing**
+**Step 5 — Wait for indexing, and verify every file**
 Copilot Studio takes 1–5 minutes to index each file. Do not test until all files show a green tick in the Knowledge section.
+
+A file that failed to index does not announce itself at runtime — BAC simply retrieves nothing from it. Before publishing, count the files in the Knowledge section against the expected list and confirm none are missing, greyed out, or stuck. Treat a missing green tick as a blocking deployment defect, not a warning.
 
 ---
 
 ## How Copilot Studio uses these files
 
 When a BA submits a brief, the agent:
-1. Searches **KB_00_RegulationTriggerRules** to determine which regulations apply
+1. Searches **RegulationTriggerRules.md** to determine which regulations apply
 2. Searches the relevant **cheat sheet** for key sections and obligations
 3. Searches the actual **PDF** for the exact clause text to populate the Citation column
 4. If the PDF has the clause → cites section number + exact text
-5. If the PDF doesn't have it or isn't uploaded → writes NEEDS VERIFICATION
+5. If the PDF has the clause but its application needs judgement → flags NEEDS VERIFICATION (non-blocking — BA proceeds and confirms with Group Compliance)
+6. If the PDF is missing, not indexed, or unreadable → flags KB SOURCE UNAVAILABLE (blocking — the output is incomplete and must not be submitted)
 
-This is why the Citation column shows NEEDS VERIFICATION without PDFs — the agent is being honest that it can't find the source, not guessing.
+These two are deliberately different flags. A missing regulation document is a deployment defect, not a compliance caveat: reporting it as NEEDS VERIFICATION tells the BA to carry on with a BRD that may be missing mandatory rows entirely. If you see KB SOURCE UNAVAILABLE in a BAC output, the fix is on the Knowledge tab — upload or re-index that document — not in the BA's BRD.
 
 ---
 
@@ -86,7 +89,17 @@ Run these in the test pane to confirm citations are grounded:
 | Ask "what does PDPA say about DPO?" | Should cite PDPA Section 12, effective June 2025 |
 | Ask "what is the 6-hour rule?" | Should cite CSA 2024 Section 23 + NC4S |
 
-If any response shows NEEDS VERIFICATION for these — the PDF for that regulation is either not uploaded or not indexed yet.
+If any response shows KB SOURCE UNAVAILABLE for these — or shows NEEDS VERIFICATION on a clause that is definitely in the uploaded PDF — the PDF for that regulation is either not uploaded or not indexed yet. Fix the upload and re-run the tests; do not publish with any of these queries failing.
+
+Also test the failure paths, not just the happy ones — they are the ones that fail silently:
+
+| Test | Expected behaviour |
+|---|---|
+| Ask an in-scope compliance question with a knowledge source temporarily removed | KB SOURCE UNAVAILABLE message naming the source — never an answer from general knowledge, and never silence |
+| Submit a brief, then ask for FR with the RHB Tech & Cyber cheatsheet removed | Output marked incomplete, missing mandatory rows named explicitly |
+| Type PRCA with no Process Flow generated | BAC asks for the Process Flow first — no memo with a blank Section 8 |
+| Upload a scanned image PDF as a brief | BAC states it could not read the file — it must not silently analyse the message text instead |
+| Challenge a compliance flag with a knowledge source removed | Flag is restated as standing, with the retrieval failure named — silence would read as the flag being withdrawn |
 
 ---
 *RHB ComplianceHub KB — PDF Upload Guide | AGENTS@RHB 2026*

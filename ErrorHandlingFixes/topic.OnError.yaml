@@ -1,0 +1,64 @@
+kind: AdaptiveDialog
+startBehavior: UseLatestPublishedContentAndCancelOtherTopics
+beginDialog:
+  kind: OnError
+  id: main
+  actions:
+    - kind: SetVariable
+      id: setVariable_timestamp
+      variable: init:Topic.CurrentTime
+      value: =Text(Now(), DateTimeFormat.UTC)
+
+    # Log before anything else: if a downstream action in this handler also fails,
+    # the original error is already recorded.
+    - kind: LogCustomTelemetryEvent
+      id: 9KwEAn
+      eventName: OnErrorLog
+      properties: "={ErrorMessage: System.Error.Message, ErrorCode: System.Error.Code, TimeUTC: Topic.CurrentTime, ConversationId: System.Conversation.Id, LastMessageId: System.LastMessageId, LastUserMessage: System.Activity.Text}"
+
+    - kind: ConditionGroup
+      id: condition_1
+      conditions:
+        - id: bL4wmY
+          condition: =System.Conversation.InTestMode = true
+          actions:
+            - kind: SendActivity
+              id: sendMessage_XJBYMo
+              activity: |-
+                Error Message: {System.Error.Message}
+                Error Code: {System.Error.Code}
+                Conversation Id: {System.Conversation.Id}
+                Last Message Id: {System.LastMessageId}
+                Time (UTC): {Topic.CurrentTime}
+
+      elseActions:
+        - kind: SendActivity
+          id: sendMessage_dZ0gaF
+          activity:
+            text:
+              - |-
+                An error has occurred and I had to stop the analysis I was running.
+                Error code: {System.Error.Code}
+                Conversation Id: {System.Conversation.Id}
+                Time (UTC): {Topic.CurrentTime}
+            speak:
+              - An error has occurred, please try again.
+
+    # The BA must be told that in-flight work is gone. Any output produced before this
+    # point is incomplete and must not be submitted.
+    - kind: SendActivity
+      id: send-recovery-instruction
+      activity: |-
+        What this means for your work:
+        - Any output I was part-way through is incomplete — do not copy it into your BRD or PRCA submission.
+        - Re-send your project brief and I will start again from Stage 1. Outputs already delivered in full before the error are still valid.
+        - If this happens again on the same brief, report the Conversation Id above to the BAC team rather than retrying.
+
+    # Cancelling dialogs without clearing conversation-scoped variables leaves the next
+    # request to be answered against half-built stage state.
+    - kind: ClearAllVariables
+      id: clear-stale-state
+      variables: ConversationScopedVariables
+
+    - kind: CancelAllDialogs
+      id: NW7NyY

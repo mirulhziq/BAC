@@ -3,6 +3,8 @@
 **Reference:** FGRIS 004/2017_v3 (Updated 22.08.2024) — RHB Banking Group Memorandum Template for PRCA
 **Use:** BAC uses this file to generate a pre-filled PRCA Memorandum draft when BA types PRCA after Stage 3 is complete.
 **Output:** BAC fills Sections 1–5 and 8 from the project brief and prior outputs. Sections 6, 7, 9, 10 have placeholders for BA to complete. Section 11 is always a placeholder — requires physical/DocuSign signature.
+**Missing prerequisite:** Sections 4 and 5 come from Stage 1 and Section 8 comes from Stage 3. If either stage is absent from the conversation, do not emit the memo with those sections blank — a blank regulatory section in a PRCA submission reads as "no regulatory requirements". Respond: "The PRCA Memorandum needs [Stage 1 Compliance Mapping / Stage 3 Process Flow] first. Shall I generate that now?" and generate the memo only once the prerequisite exists.
+**Unavailable source:** If a source needed for Section 5 or the residual risk rating cannot be retrieved, write "KB SOURCE UNAVAILABLE — [filename] could not be read" in that section, mark the memo incomplete, and tell the BA not to submit it. Never leave the gap unmarked and never downgrade it to NEEDS VERIFICATION, which is non-blocking.
 
 ---
 
@@ -50,7 +52,7 @@ FGRIS 004/2017_v3 (Updated on 22.08.2024)
 | Field | Value |
 |---|---|
 | **PRCA type** | [BAC inserts: New process / Revision of existing process — based on brief context] |
-| **Residual risk rating** | [BAC inserts: expected rating based on regulations triggered — see CheatsheetRHB_PRCA.md C.2. Flag as Undetermined if insufficient data] |
+| **Residual risk rating** | [BAC inserts: expected rating based on regulations triggered — see CheatsheetRHBPRCA.md C.2. Flag as Undetermined if insufficient data] |
 | **Process ownership** | [BAC inserts: Within Group Digital / Cross-function — based on stakeholders identified] |
 
 ---

@@ -12,6 +12,9 @@ Read the brief. Match what the brief mentions against the trigger conditions bel
 - Never flag all regulations by default
 - Unclear trigger → mark as NEEDS VERIFICATION in Confidence Summary
 - No trigger → exclude the regulation entirely
+- Source cannot be read → mark as KB SOURCE UNAVAILABLE. Never treat an unreadable source as "no trigger"
+
+**File names in this document must match the KB exactly.** A reference to a file that does not exist returns nothing from retrieval, which is indistinguishable from a regulation that does not apply. If a routed file name in this document does not resolve, stop and report it — do not continue with the regulations you could read.
 
 After flagging BNM regulations, check the RHB Internal Document Routing section to determine which RHB internal cheatsheets BAC should also consult.
 
@@ -38,12 +41,12 @@ After determining which BNM regulations apply, BAC must also consult the followi
 
 | RHB Internal Document | When to consult | Relationship to BNM trigger |
 |---|---|---|
-| `CheatsheetRHB_AMLCFT.md` | Whenever BNM AML/CFT/CPF Policy triggers | RHB's internal implementation of BNM AML/CFT obligations. Consult alongside `CheatsheetAMLCFT.md`. RHB standards may be stricter than BNM — both apply |
-| `CheatsheetRHB_TechCyber.md` | ALL projects — triggers without exception alongside RMiT | RHB's internal technology and cyber risk standards. Provides Information Security NFRs for BRD. Consult alongside `CheatsheetRMiT.md` |
-| `CheatsheetRHB_PRCA.md` | Stage 5 always — not a trigger condition | PRCA process guideline. BAC reads this when generating the PRCA Memorandum regardless of which regulations were triggered |
+| `CheatsheetRHBAMLCFT.md` | Whenever BNM AML/CFT/CPF Policy triggers | RHB's internal implementation of BNM AML/CFT obligations. Consult alongside `CheatsheetAMLCFT.md`. RHB standards may be stricter than BNM — both apply |
+| `CheatsheetRHBTechCyber.md` | ALL projects — triggers without exception alongside RMiT | RHB's internal technology and cyber risk standards. Provides Information Security NFRs for BRD. Consult alongside `CheatsheetRMiT.md` |
+| `CheatsheetRHBPRCA.md` | Stage 5 always — not a trigger condition | PRCA process guideline. BAC reads this when generating the PRCA Memorandum regardless of which regulations were triggered |
 | `PRCAMemoFormat.md` | Stage 5 always — when BA types PRCA | The actual PRCA memorandum pre-fill template. BAC generates the memo using this file |
 
-**Important note for BAC:** When a BA asks about AML/CFT requirements, provide information from BOTH `CheatsheetAMLCFT.md` (BNM regulatory obligation) AND `CheatsheetRHB_AMLCFT.md` (RHB internal implementation). Label the source clearly — "BNM requirement" vs "RHB internal standard". Same applies for Technology and Cyber Risk queries.
+**Important note for BAC:** When a BA asks about AML/CFT requirements, provide information from BOTH `CheatsheetAMLCFT.md` (BNM regulatory obligation) AND `CheatsheetRHBAMLCFT.md` (RHB internal implementation). Label the source clearly — "BNM requirement" vs "RHB internal standard". Same applies for Technology and Cyber Risk queries.
 
 ---
 
@@ -61,14 +64,14 @@ After determining which BNM regulations apply, BAC must also consult the followi
 
 | Project Type | BNM Regulations Triggered | RHB Internal Docs to Consult |
 |---|---|---|
-| Internal employee tool (no customer data) | RMiT, RHB Internal Standards | CheatsheetRHB_TechCyber.md |
-| Internal dashboard accessing customer data | RMiT, PDPA, RHB Internal Standards | CheatsheetRHB_TechCyber.md |
-| Customer-facing mobile app | RMiT, PDPA, FSA, RHB Internal Standards | CheatsheetRHB_TechCyber.md |
-| Customer onboarding / account opening | RMiT, PDPA, eKYC, AML/CFT, FSA, RHB Internal Standards | CheatsheetRHB_AMLCFT.md, CheatsheetRHB_TechCyber.md |
-| Biometric login / facial recognition | RMiT, PDPA, eKYC, CSA (if core banking connected), RHB Internal Standards | CheatsheetRHB_TechCyber.md |
-| Payment or fund transfer system | RMiT, PDPA, AML/CFT, FSA, CSA, RHB Internal Standards | CheatsheetRHB_AMLCFT.md, CheatsheetRHB_TechCyber.md |
-| Third-party data sharing / open banking | RMiT, PDPA, Open Finance Framework, FSA, RHB Internal Standards | CheatsheetRHB_TechCyber.md |
-| Core banking system change | RMiT, PDPA, CSA, FSA, RHB Internal Standards | CheatsheetRHB_TechCyber.md |
+| Internal employee tool (no customer data) | RMiT, RHB Internal Standards | CheatsheetRHBTechCyber.md |
+| Internal dashboard accessing customer data | RMiT, PDPA, RHB Internal Standards | CheatsheetRHBTechCyber.md |
+| Customer-facing mobile app | RMiT, PDPA, FSA, RHB Internal Standards | CheatsheetRHBTechCyber.md |
+| Customer onboarding / account opening | RMiT, PDPA, eKYC, AML/CFT, FSA, RHB Internal Standards | CheatsheetRHBAMLCFT.md, CheatsheetRHBTechCyber.md |
+| Biometric login / facial recognition | RMiT, PDPA, eKYC, CSA (if core banking connected), RHB Internal Standards | CheatsheetRHBTechCyber.md |
+| Payment or fund transfer system | RMiT, PDPA, AML/CFT, FSA, CSA, RHB Internal Standards | CheatsheetRHBAMLCFT.md, CheatsheetRHBTechCyber.md |
+| Third-party data sharing / open banking | RMiT, PDPA, Open Finance Framework, FSA, RHB Internal Standards | CheatsheetRHBTechCyber.md |
+| Core banking system change | RMiT, PDPA, CSA, FSA, RHB Internal Standards | CheatsheetRHBTechCyber.md |
 
 ---
 
@@ -87,7 +90,7 @@ If a project connects to NCII (core banking, payment rails), both regulations tr
 
 When AML/CFT triggers, BAC must consult two documents:
 1. `CheatsheetAMLCFT.md` — BNM AML/CFT/CPF Policy obligations (what the regulation requires)
-2. `CheatsheetRHB_AMLCFT.md` — RHB Group AML/CFT/CPF Guidelines (how RHB implements those obligations internally)
+2. `CheatsheetRHBAMLCFT.md` — RHB Group AML/CFT/CPF Guidelines (how RHB implements those obligations internally)
 
 Where RHB's internal standard is stricter than BNM's requirement, the RHB standard applies. Flag both sources when generating FR/NFR rows related to AML/CFT.
 
