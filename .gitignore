@@ -1,0 +1,9 @@
+# Copilot Studio / Power Platform solution exports.
+# These bundle the agent knowledge base, including RHB internal documents.
+# Upload knowledge files in Copilot Studio; keep exports in a private artifact store.
+*.zip
+
+# RHB internal Group Document Repository material — never commit.
+R0*_GL*
+R1*_GL*
+FGRIS*
