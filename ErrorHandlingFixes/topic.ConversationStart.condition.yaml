@@ -1,0 +1,58 @@
+# E5 — ConversationStart: replace the trailing ConditionGroup (id conditionGroup_bIgbwm)
+# with the block below. Everything above it in the topic is unchanged.
+#
+# The shipped elseActions begin ComplianceAnalysis for any userChoice that is not one of
+# the four chips — including blank, which is what an interrupted, expired or failed
+# Adaptive Card submit produces. That turns a failed interaction into a silent wrong route.
+
+- kind: ConditionGroup
+  id: conditionGroup_bIgbwm
+  conditions:
+    - id: conditionItem_FkG5t8
+      condition: =Topic.userChoice = "I have a project brief — check it for compliance"
+      actions:
+        - kind: BeginDialog
+          id: DUMrsS
+          dialog: cr5fc_malaysiaBankingComplianceHub.topic.ComplianceAnalysis
+
+    - id: conditionItem_4uIkrQ
+      condition: =Topic.userChoice = "I have a quick compliance question"
+      actions:
+        - kind: BeginDialog
+          id: MzQBDI
+          dialog: cr5fc_malaysiaBankingComplianceHub.topic.QuickComplianceQA
+
+    - id: conditionItem_EEY5hv
+      condition: =Topic.userChoice = "I have a project idea but no brief yet — help me start"
+      actions:
+        - kind: BeginDialog
+          id: ViROTd
+          dialog: cr5fc_malaysiaBankingComplianceHub.topic.ComplianceAnalysis
+
+    - id: conditionItem_VTxZPd
+      condition: =Topic.userChoice = "I need help preparing for PRCA submission"
+      actions:
+        - kind: BeginDialog
+          id: xaTfG3
+          dialog: cr5fc_malaysiaBankingComplianceHub.topic.ComplianceAnalysis
+
+    # A blank choice means the card interaction did not complete. Say so and re-present
+    # the chips instead of guessing which of the four flows the BA wanted.
+    - id: conditionItem_CardNoChoice
+      condition: =IsBlank(Topic.userChoice)
+      actions:
+        - kind: LogCustomTelemetryEvent
+          id: log-card-no-choice
+          eventName: GreetingCardNoSelection
+          properties: "={ConversationId: System.Conversation.Id, ActionSubmitId: Topic.actionSubmitId}"
+
+        - kind: BeginDialog
+          id: card-blank-to-fallback
+          dialog: cr5fc_malaysiaBankingComplianceHub.topic.Fallback
+
+  # Free-typed text is a legitimate entry path — IntentAnalyser.md classifies it — so it
+  # still goes to ComplianceAnalysis.
+  elseActions:
+    - kind: BeginDialog
+      id: yIBZaW
+      dialog: cr5fc_malaysiaBankingComplianceHub.topic.ComplianceAnalysis

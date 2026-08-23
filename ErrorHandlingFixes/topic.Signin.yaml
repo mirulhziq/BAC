@@ -1,0 +1,49 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnSignIn
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_ypjGKL
+      conditions:
+        - id: conditionItem_7XYIIR
+          condition: =System.SignInReason = SignInReason.SignInRequired
+          actions:
+            - kind: SendActivity
+              id: sendMessage_1jHUNO
+              activity: Hello! To be able to help you, I'll need you to sign in.
+
+      # Any other sign-in reason previously produced no message at all.
+      elseActions:
+        - kind: SendActivity
+          id: send-signin-other-reason
+          activity: I need to confirm your RHB sign-in before continuing.
+
+    - kind: OAuthInput
+      id: gOjhZA
+      title: Login
+      text: To continue, please login
+
+    # A cancelled or failed login previously fell straight through and the BA carried on
+    # unauthenticated with no explanation.
+    - kind: ConditionGroup
+      id: verify-signin
+      conditions:
+        - id: signin-failed
+          condition: =IsBlank(System.User.DisplayName)
+          actions:
+            - kind: LogCustomTelemetryEvent
+              id: log-signin-failed
+              eventName: SignInFailed
+              properties: "={SignInReason: System.SignInReason, ConversationId: System.Conversation.Id}"
+
+            - kind: SendActivity
+              id: send-signin-failed
+              activity: |-
+                Sign-in did not complete, so I cannot continue — BAC is only available to authenticated RHB users.
+
+                Try again from a signed-in RHB session. If it keeps failing, this is an access issue rather than a BAC issue: contact IT Service Desk, and the BAC team if you were previously able to sign in.
+
+            - kind: EndDialog
+              id: end-unauthenticated
+              clearTopicQueue: true

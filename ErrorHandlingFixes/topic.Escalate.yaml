@@ -1,0 +1,44 @@
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+beginDialog:
+  kind: OnEscalate
+  id: main
+  intent:
+    displayName: Escalate
+    includeInOnSelectIntent: false
+    triggerQueries:
+      # Trigger queries are unchanged from the shipped topic — keep the existing list.
+      - Talk to agent
+      - Talk to a person
+      - Talk to someone
+      - Connect me to a person
+      - Chat with a human
+      - I need help from a person
+      - Customer service
+      - Escalate this
+      - I need a human to decide this
+      - Who do I ask about this
+
+  actions:
+    - kind: LogCustomTelemetryEvent
+      id: log-escalation
+      eventName: EscalationRaised
+      properties: "={LastUserMessage: System.Activity.Text, FallbackCount: System.FallbackCount, ConversationId: System.Conversation.Id}"
+
+    - kind: SendActivity
+      id: send-escalation-routing
+      conversationOutcome: Escalated
+      activity: |-
+        I cannot resolve this myself, so this needs a person. There is no live-agent handover configured for BAC — route it directly:
+
+        | What you need | Who to contact |
+        |---|---|
+        | A compliance determination, exception, or anything I flagged NEEDS VERIFICATION | Group Compliance |
+        | PRCA review or memorandum sign-off | Group Non-Financial Risk Management |
+        | Incident thresholds, technology or cyber risk | Group Technology Risk |
+        | A regulation I do not cover, or a legal reading | Group Compliance, copying Group Legal |
+        | Something wrong with BAC itself, or a KB SOURCE UNAVAILABLE message | The BAC team, Group Digital & Technology |
+
+        Contacts are in the RHB internal directory. When you escalate a compliance point, include the regulation and clause I cited so the reviewer does not start from scratch.
+
+        Is there anything else I can help you with?

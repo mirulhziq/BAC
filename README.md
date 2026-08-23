@@ -75,6 +75,18 @@ If you're new to how these fit together, read the **BAC Technical Guidebook** PD
 
 - 📘 [BAC_BA_Guidebook.pdf](../BAC_BA_Guidebook.pdf) — how to *use* BAC
 - 📗 [BAC_Technical_Guidebook.pdf](../BAC_Technical_Guidebook.pdf) — how BAC *works*
+- 🛠 [ErrorHandlingReview.md](ErrorHandlingReview.md) — every path where BAC can fail, what it tells you when it does, and the fixes not yet applied to the live bot. Read this before trusting an output that came back short or empty.
+
+---
+
+## Two flags, and why the difference matters
+
+| Flag in a BAC output | Means | What you do |
+|---|---|---|
+| `NEEDS VERIFICATION` | BAC read the source; the clause or its application needs a human judgement | Proceed, confirm the flagged point with Group Compliance before submission |
+| `KB SOURCE UNAVAILABLE` | BAC could not read the source at all — output is incomplete | Do not submit. Report the source to the BAC team, escalate the compliance point to Group Compliance |
+
+Silence is not a finding. If BAC returns nothing, or a table shorter than its stated minimum, that is a failure — not a project with fewer obligations.
 
 ---
 

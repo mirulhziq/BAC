@@ -27,6 +27,8 @@
 - This table is the actual process flow document the BA submits as part of PRCA.
 - Version: start at V1.0. Increment to V1.1 for minor changes, V2.0 for major regeneration.
 - After generating, run a self-check: verify every compliance checkpoint from Stage 1 Compliance Mapping Card appears in at least one Control cell. If any checkpoint is missing, flag it explicitly to the BA before finishing.
+- If the self-check cannot run because the Stage 1 card is no longer in context, say so — "I could not verify checkpoint coverage because the Stage 1 output is not available in this conversation" — rather than finishing silently as though the check had passed.
+- If a source needed for a control cannot be retrieved, put "KB SOURCE UNAVAILABLE — [filename]" in the Control cell and mark the table incomplete. Never write "No risk identified" for a step whose regulation source could not be read: that wording asserts a finding BAC did not make.
 
 ---
 

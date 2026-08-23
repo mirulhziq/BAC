@@ -1,0 +1,37 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnUnknownIntent
+  id: main
+  priority: -1
+  actions:
+    - kind: SearchAndSummarizeContent
+      id: search-content
+      variable: Topic.Answer
+      userInput: =System.Activity.Text
+
+    - kind: ConditionGroup
+      id: has-answer-conditions
+      conditions:
+        - id: has-answer
+          condition: =!IsBlank(Topic.Answer)
+          actions:
+            - kind: EndDialog
+              id: end-topic
+              clearTopicQueue: true
+
+      elseActions:
+        - kind: LogCustomTelemetryEvent
+          id: log-empty-search
+          eventName: KnowledgeSearchNoResult
+          properties: "={Topic: \"Search\", UserInput: System.Activity.Text, ConversationId: System.Conversation.Id}"
+
+        - kind: SendActivity
+          id: send-no-answer
+          activity: |-
+            I could not find a grounded answer in my knowledge base for that, so I am not going to answer it from general knowledge.
+
+            KB SOURCE UNAVAILABLE — do not treat the absence of an answer as "no obligation". If this is a compliance question that should be covered, escalate to Group Compliance and tell the BAC team, because the source may be missing from my knowledge base.
+
+        - kind: BeginDialog
+          id: to-fallback
+          dialog: cr5fc_malaysiaBankingComplianceHub.topic.Fallback
